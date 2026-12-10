@@ -1,0 +1,33 @@
+/* The heading link stretches over the card; the edition link sits above it. */
+.library .edition.nier{position:relative}
+.library .edition-layout{display:grid;grid-template-columns:clamp(86px,12vw,155px) minmax(0,1fr);gap:clamp(12px,2.4vw,24px);align-items:center;padding:20px 0;height:100%}
+.library .nier .edition-link{display:inline;padding:0;height:auto;background:none}
+.library .nier .edition-link::after{content:"";position:absolute;inset:0;z-index:1}
+.library .nier .edition-link:focus-visible{outline:none}
+.library .nier .edition-link:focus-visible::after{outline:2px solid #edd1a5;outline-offset:3px}
+.library .nier:has(.edition-link:is(:hover,:focus-visible)){background:linear-gradient(90deg,#f5cea514,#f5cea506)}
+.library .nier .edition-link:is(:hover,:focus-visible){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
+.library .nier .sub{margin-bottom:0}
+.library .edition-about{position:relative;z-index:2;display:inline-flex;align-items:center;min-height:44px;gap:.35em;color:#efc5ca;font-size:.9rem;text-decoration:none}
+.library .edition-about::after{content:"\203a";font-size:1.15em;line-height:1}.library .edition-about:hover{color:#f2e9da}
+.detail-credit{color:#d8bfad;font-size:.9rem;margin-top:1.25rem}
+@media(max-width:700px){.library .edition-layout{padding:12px 0;grid-template-columns:clamp(76px,24vw,126px) minmax(0,1fr)}}
+.book-detail{width:min(950px,calc(100% - 38px));margin:auto;padding:clamp(26px,6vw,72px) 0 52px}.detail-head{display:grid;grid-template-columns:minmax(0,255px) minmax(0,1fr);gap:clamp(22px,5.8vw,62px);align-items:center}.detail-head img{display:block;width:100%;height:auto;box-shadow:6px 11px 28px #0007}.detail-text h1{font:clamp(2.55rem,6vw,5rem)/.95 Alegreya,Georgia,serif;margin:.22em 0 .32em}.detail-text h1 span{display:block;font-size:.44em;line-height:1.1;margin-top:.42em;color:#e6b5bc}.book-detail p{line-height:1.62;max-width:62ch}.detail-kicker,.detail-note{font-size:.85rem;color:#d8bfad}.detail-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.detail-actions a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #946a73;color:#f7e7df}.detail-actions a:first-child{background:#52323b}.detail-actions a:hover{text-decoration:underline}.book-detail section{border-top:1px solid #51443b;margin-top:32px;padding-top:15px}.book-detail h2{font:1.75rem Alegreya,Georgia,serif;margin:.5em 0}
+@media(max-width:630px){.detail-head{grid-template-columns:1fr}.detail-head img{max-width:144px}.detail-kicker{margin-top:0}}
+
+/* On wide screens the edition summary sits within the cover's vertical span. */
+@media (min-width: 850px){
+ .book-detail .detail-head{align-items:stretch}
+ .book-detail .detail-head img{align-self:center}
+ .book-detail .detail-text{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-width:0}
+ .book-detail .detail-text h1,.book-detail .detail-text p,.book-detail .detail-actions{margin:0}
+ /* Match the visible glyph edges, not just the line boxes. */
+ .book-detail .detail-text h1{transform:translateY(-.11em)}
+ .book-detail .detail-credit{transform:translateY(.26em)}
+}
+
+/* Size the narrower Story Side cover to the same visual height, without cropping. */
+.library .editions{--nier-cover-width:clamp(86px,12vw,155px)}
+.library .editions .edition-layout{grid-template-columns:var(--nier-cover-width) minmax(0,1fr)}
+.library .editions .dragon .edition-link{grid-template-columns:calc(var(--nier-cover-width) * 0.91049) minmax(0,1fr)}
+@media(max-width:700px){.library .editions{--nier-cover-width:clamp(76px,24vw,126px)}}
